@@ -96,10 +96,16 @@ The course handout for the app shell is [docs/STUDENT_GUIDE.md](docs/STUDENT_GUI
 | 8.2 | Classify image (CNN) | Loads a trained model and its passport, prepares the open image as the passport says and shows the probability of each of the 10 classes and the training history. Runs the `.onnx` file with onnxruntime (no TensorFlow in the app). |
 | 8.3 | Feature projection (t-SNE, UMAP) | Choose whose features (small CNN, 128 values, or InceptionV3, 1024 values) and projects the features of the CIFAR-10 test images onto 2D with t-SNE and UMAP, one color per class. |
 
+### Set 10 · Vision Foundation Models
+
+| Exercise | Tool | What it does |
+| --- | --- | --- |
+| 10.1 | CLIP Zero-Shot Classification | Classifies the open image with pretrained CLIP into classes typed by the user (or a preset), using a text template such as "a photo of a {}.", and shows the probability of each class. |
+
 ## Models and data
 
 Datasets and most trained models are not committed (see `.gitignore`).
-Models are kept in one folder per set: `models/set6/`, `models/set7/`, `models/set8/colab/`, `models/set9/`.
+Models are kept in one folder per set: `models/set6/`, `models/set7/`, `models/set8/colab/`, `models/set9/`, `models/set10/`.
 
 | Used by | File or folder | Where it comes from |
 | --- | --- | --- |
@@ -116,6 +122,7 @@ Models are kept in one folder per set: `models/set6/`, `models/set7/`, `models/s
 | 8.2, 8.3 | `models/set8/colab/set8_shallow_cnn.*`, `set8_vgg.*`, `set8_test_features_shallow_cnn.npz`, `set8_test_features_vgg.npz` | From the 8.1 notebook; not committed. The tools list them only if the files are there. |
 | 9 | `models/set9/yolo11n.pt` | Committed (pretrained YOLO11n from Ultralytics). |
 | 9 | `models/set9/colab/blood_cell_best.pt` | Committed (blood cell model trained in Colab, about 5.5 MB). |
+| 10.1 | `models/set10/clip/` | Pretrained CLIP (`openai/clip-vit-base-patch32`, Hugging Face), downloaded on the first run (about 600 MB); not committed. |
 
 ## Project layout
 
@@ -127,7 +134,7 @@ forensics_app/
     __init__.py             registers every tool in the sidebar
     base.py, registry.py    tool contract
     common.py               helpers shared by all sets
-    set1/ … set8/           one folder per lab set
+    set1/ … set10/          one folder per lab set
 models/setN/                pretrained / trained models, one folder per set
 docs/STUDENT_GUIDE.md       starter handout
 ```

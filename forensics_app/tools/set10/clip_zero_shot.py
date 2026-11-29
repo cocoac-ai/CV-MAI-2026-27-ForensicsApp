@@ -21,7 +21,7 @@ from ..common import MODELS_FOLDER
 # ---------------------------------------------------------
 
 MODEL_NAME = "openai/clip-vit-base-patch32"
-CACHE_DIR = MODELS_FOLDER / "clip"
+CACHE_DIR = MODELS_FOLDER / "set10" / "clip"
 
 CLASS_PRESETS = {
     "Custom": ["", "", ""],

@@ -52,6 +52,9 @@ from .set9.yolo_detection import (
     BloodCellGroundTruthTool,
 )
 
+# Set 10
+from .set10.clip_zero_shot import CLIPZeroShotTool
+
 
 def build_tool_registry() -> ToolRegistry:
     return ToolRegistry(
@@ -104,6 +107,9 @@ def build_tool_registry() -> ToolRegistry:
             PretrainedYOLOTool(),
             BloodCellDetectionTool(),
             BloodCellGroundTruthTool(),
+
+            # Set 10
+            CLIPZeroShotTool(),
         ]
     )
 
