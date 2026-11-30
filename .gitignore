@@ -29,6 +29,10 @@ models/set9/*
 !models/set9/colab/
 models/set9/colab/*
 !models/set9/colab/blood_cell_best.pt
+# Set 11: the two U-Nets trained in Colab (about 2 MB each)
+!models/set11/
+models/set11/*
+!models/set11/colab/
 datasets/
 
 #local files
