@@ -21,7 +21,16 @@ from ..common import MODELS_FOLDER
 # ---------------------------------------------------------
 
 MODEL_NAME = "openai/clip-vit-base-patch32"
-CACHE_DIR = MODELS_FOLDER / "clip"
+CACHE_DIR = MODELS_FOLDER / "set10" / "clip"
+
+# Hugging Face also writes its own files (download logs, temp files) to
+# ~/.cache/huggingface. Keep everything inside the project instead.
+os.environ["HF_HOME"] = str(CACHE_DIR)
+
+# The model repo only has pytorch_model.bin (605 MB). After loading it,
+# transformers downloads a model.safetensors copy (another 605 MB) in the
+# background "for next time". We never use that copy, so switch it off.
+os.environ["DISABLE_SAFETENSORS_CONVERSION"] = "true"
 
 CLASS_PRESETS = {
     "Custom": ["", "", ""],
