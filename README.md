@@ -96,6 +96,15 @@ The course handout for the app shell is [docs/STUDENT_GUIDE.md](docs/STUDENT_GUI
 | 8.2 | Classify image (CNN) | Loads a trained model and its passport, prepares the open image as the passport says and shows the probability of each of the 10 classes and the training history. Runs the `.onnx` file with onnxruntime (no TensorFlow in the app). |
 | 8.3 | Feature projection (t-SNE, UMAP) | Choose whose features (small CNN, 128 values, or InceptionV3, 1024 values) and projects the features of the CIFAR-10 test images onto 2D with t-SNE and UMAP, one color per class. |
 
+### Set 9 · Object Detection
+
+| Exercise | Tool | What it does |
+| --- | --- | --- |
+| 9.1 | Pretrained YOLO Detection | Finds everyday objects (the 80 COCO classes) in the open image with pretrained YOLO11n. |
+| 9.2 | (notebook, not in the app) | Trains a YOLO model on the blood cell dataset in Colab and saves it as `models/set9/colab/blood_cell_best.pt`. |
+| 9.3 | Blood Cell Detection (GT vs Pred) | Loads the trained blood cell model, detects the cells in an unseen test image and draws the ground-truth boxes (from the YOLO `.txt` label file) next to the predicted boxes. |
+| 9.3 | Blood Cell Investigation Studio | Runs the blood cell model with a review window: inspect and correct the detections, compare preprocessing, export a report. |
+
 ### Set 10 · Vision Foundation Models
 
 | Exercise | Tool | What it does |
@@ -106,6 +115,7 @@ The course handout for the app shell is [docs/STUDENT_GUIDE.md](docs/STUDENT_GUI
 
 | Exercise | Tool | What it does |
 | --- | --- | --- |
+| 11.1 | (notebook, not in the app) | Trains two U-Nets on TrayDataset in Colab: binary (food / not food, BCE + Dice loss) and multi-class (43 classes, cross-entropy). Saves each one as `.pt` (weights) with a `.json` model passport in `models/set11/colab/`. |
 | 11.1 | Segment image (U-Net) | Loads a U-Net trained in the Set 11 notebook (binary food / not food, or 43 classes, on TrayDataset) and segments the open image: shows the original image, the segmentation mask and the overlay in a 2x2 grid. For TrayDataset images (`XTest` / `XTrain`) it also shows the true mask (`yTest` / `yTrain`) and the Dice score. |
 
 ## Models and data
