@@ -102,10 +102,16 @@ The course handout for the app shell is [docs/STUDENT_GUIDE.md](docs/STUDENT_GUI
 | --- | --- | --- |
 | 10.1 | CLIP Zero-Shot Classification | Classifies the open image with pretrained CLIP into classes typed by the user (or a preset), using a text template such as "a photo of a {}.", and shows the probability of each class. |
 
+### Set 11 · Segmentation
+
+| Exercise | Tool | What it does |
+| --- | --- | --- |
+| 11.1 | Segment image (U-Net) | Loads a U-Net trained in the Set 11 notebook (binary food / not food, or 43 classes, on TrayDataset) and segments the open image: shows the original image, the segmentation mask and the overlay in a 2x2 grid. For TrayDataset images (`XTest` / `XTrain`) it also shows the true mask (`yTest` / `yTrain`) and the Dice score. |
+
 ## Models and data
 
 Datasets and most trained models are not committed (see `.gitignore`).
-Models are kept in one folder per set: `models/set6/`, `models/set7/`, `models/set8/colab/`, `models/set9/`, `models/set10/`.
+Models are kept in one folder per set: `models/set6/`, `models/set7/`, `models/set8/colab/`, `models/set9/`, `models/set10/`, `models/set11/colab/`.
 
 | Used by | File or folder | Where it comes from |
 | --- | --- | --- |
@@ -123,6 +129,8 @@ Models are kept in one folder per set: `models/set6/`, `models/set7/`, `models/s
 | 9 | `models/set9/yolo11n.pt` | Committed (pretrained YOLO11n from Ultralytics). |
 | 9 | `models/set9/colab/blood_cell_best.pt` | Committed (blood cell model trained in Colab, about 5.5 MB). |
 | 10.1 | `models/set10/clip/` | Pretrained CLIP (`openai/clip-vit-base-patch32`, Hugging Face), downloaded on the first run (about 600 MB); not committed. |
+| 11.1 | `models/set11/colab/set11_unet_binary.pt` + `.json`, `set11_unet_multiclass.pt` + `.json` | Committed (U-Nets trained in the Set 11 notebook in Colab, about 2 MB each; `.json` = model passport). A model trained locally can be put in `models/set11/local/`; the tool lists it only if the files are there. |
+| 11.1 | `images/set11-images/TrayDataset/` | TrayDataset (from the lab materials): `XTrain` / `XTest` images, `yTrain` / `yTest` true masks (class number per pixel), `classes.csv`. Not committed. |
 
 ## Project layout
 
@@ -134,7 +142,7 @@ forensics_app/
     __init__.py             registers every tool in the sidebar
     base.py, registry.py    tool contract
     common.py               helpers shared by all sets
-    set1/ … set10/          one folder per lab set
+    set1/ … set11/          one folder per lab set
 models/setN/                pretrained / trained models, one folder per set
 docs/STUDENT_GUIDE.md       starter handout
 ```

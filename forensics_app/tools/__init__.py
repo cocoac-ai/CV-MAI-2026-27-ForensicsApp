@@ -55,6 +55,9 @@ from .set9.yolo_detection import (
 # Set 10
 from .set10.clip_zero_shot import CLIPZeroShotTool
 
+# Set 11
+from .set11.segmentation import SegmentationTool
+
 
 def build_tool_registry() -> ToolRegistry:
     return ToolRegistry(
@@ -110,6 +113,9 @@ def build_tool_registry() -> ToolRegistry:
 
             # Set 10
             CLIPZeroShotTool(),
+
+            # Set 11
+            SegmentationTool(),
         ]
     )
 
